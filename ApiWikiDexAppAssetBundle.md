@@ -16,6 +16,28 @@ No tiene parámetros de entrada propios
 
 ## Estructura de salida
 
+El retorno es un elemento `wikidexappassetbundle` que tiene esta estructura:
+
+| Elemento         | Tipo       | Comentarios                                                                           |
+|------------------|------------|---------------------------------------------------------------------------------------|
+| mainpage         | string     | Nombre de la página principal                                                         |
+| base             | string     | URL de la página principal                                                            |
+| mediawikiversion | string     | Versión de MediaWiki (por si conviene realizar alguna comprobación de compatibilidad) |
+| resources        | resource[] | Lista de recursos                                                                     |
+
+El elemento `resource` tiene esta estructura:
+
+| Elemento      | Tipo    | Comentarios                           |
+|---------------|---------|---------------------------------------|
+| title         | string  | Título del recurso (página)           |
+| contentformat | string  | Formato (text/css, text/javascript)   |
+| contentmodel  | string  | Modelo de contenido (css, javascript) |
+| content       | content | Contenido del recurso                 |
+
+El elemento `content` contiene el contenido del recurso. En json con formatversion=2 será directamente el contenido. Si no, estará en un elemento `*` anidado.
+
+### Ejemplo de salida
+
 ```lang=json
 {
   "wikidexappassetbundle": {
@@ -51,23 +73,3 @@ No tiene parámetros de entrada propios
   }
 }
 ```
-
-El retorno es un elemento `wikidexappassetbundle` que tiene esta estructura:
-
-| Elemento         | Tipo       | Comentarios                                                                           |
-|------------------|------------|---------------------------------------------------------------------------------------|
-| mainpage         | string     | Nombre de la página principal                                                         |
-| base             | string     | URL de la página principal                                                            |
-| mediawikiversion | string     | Versión de MediaWiki (por si conviene realizar alguna comprobación de compatibilidad) |
-| resources        | resource[] | Lista de recursos                                                                     |
-
-El elemento `resource` tiene esta estructura:
-
-| Elemento      | Tipo    | Comentarios                           |
-|---------------|---------|---------------------------------------|
-| title         | string  | Título del recurso (página)           |
-| contentformat | string  | Formato (text/css, text/javascript)   |
-| contentmodel  | string  | Modelo de contenido (css, javascript) |
-| content       | content | Contenido del recurso                 |
-
-El elemento `content` contiene el contenido del recurso. En json con formatversion=2 será directamente el contenido. Si no, estará en un elemento `*` anidado.
