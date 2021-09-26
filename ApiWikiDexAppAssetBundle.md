@@ -73,3 +73,14 @@ El elemento `content` contiene el contenido del recurso. En json con formatversi
   }
 }
 ```
+
+== Notas ==
+
+Los scripts y estilos que se obtienen siempre son estos:
+
+* MediaWiki:App/estilos.css
+* MediaWiki:App/estilosdiurnos.css
+* MediaWiki:App/estilosnocturnos.css
+* MediaWiki:App/scripts.js
+
+No se descarta que en un futuro puedan haber más.
