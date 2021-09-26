@@ -32,7 +32,7 @@ El retorno es un elemento `wikidexpage` que tiene esta estructura:
 | categories    | category[] | Lista de categorías                                                                                                                                    |
 | userCanEdit   | bool       | Indica si el usuario actual (según la sesión activa, o usuario anónimo) tiene permitido editar la página (en base al nivel de protección de la página) |
 
-El elemento `redirect` tiene esta estructura:
+El tipo `redirect` tiene esta estructura:
 
 | Elemento | Tipo   | Comentarios                             |
 |----------|--------|-----------------------------------------|
@@ -41,9 +41,9 @@ El elemento `redirect` tiene esta estructura:
 
 Podría haber más de un elemento, pero actualmente solo se permite 1 nivel de redirecciones.
 
-El elemento `content` contiene el contenido de la página, en formato HTML. En json con `formatversion=2` será directamente el contenido. Si no, estará en un elemento `*` anidado.
+El tipo `content` contiene el contenido de la página, en formato HTML. En json con `formatversion=2` será directamente el contenido. Si no, estará en un elemento `*` anidado.
 
-El elemento `section` tiene esta estructura:
+El tipo `section` tiene esta estructura:
 
 | Elemento  | Tipo          | Comentarios                                                                                                                      |
 |-----------|---------------|----------------------------------------------------------------------------------------------------------------------------------|
@@ -55,7 +55,7 @@ El elemento `section` tiene esta estructura:
 | fromtitle | string\|false | Título de la página que proporciona la sección. La sección puede venir de otra página transcluida, o ser una sección no editable |
 | anchor    | string        | Ancla/ID de la sección para navegar a ella                                                                                       |
 
-El elemento `category` tiene esta estructura:
+El tipo `category` tiene esta estructura:
 
 | Elemento | Tipo   | Comentarios                                                                                               |
 |----------|--------|-----------------------------------------------------------------------------------------------------------|
