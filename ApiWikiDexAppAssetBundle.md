@@ -38,7 +38,7 @@ El elemento `content` contiene el contenido del recurso. En json con formatversi
 
 ### Ejemplo de salida
 
-```lang=json
+```json
 {
   "wikidexappassetbundle": {
     "mainpage": "WikiDex",
