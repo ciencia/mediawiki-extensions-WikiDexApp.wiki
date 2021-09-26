@@ -194,6 +194,25 @@ El elemento `category` tiene esta estructura:
 }
 ```
 
+## Errores
+
+Esta api puede retornar error en los siguientes casos (además de casos no controlados):
+
+* Si la página no existe, se retorna `missingtitle`.
+* Si el nombre de la página no es válido (caracteres no soportados, etc), se retorna `invalidtitle`.
+* Si la página no puede existir, se retorna `pagecannotexist`.
+* Si no hay permisos para ver la página (actualmente esto no sucederá nunca), se retorna `cannotviewtitle`.
+* La generación del código HTML de cada página se guarda en caché para ser reutilizado. En caso de generación masiva de páginas, puede producirse el error `concurrency-limit` si el usuario trata de generar el HTML de muchas páginas que no se encuentran en caché en poco tiempo.
+
+```json
+{
+  "error": {
+    "code": "invalidtitle",
+    "info": "Bad title \"no valido[]\"."
+  }
+}
+```
+
 ## Notas
 
 * Las **redirecciones** se resuelven automáticamente. Si se solicita una redirección, la respuesta contendrá la información de la página final de la redirección, rellenando el elemento `redirects`. El tiempo de almacenamiento en caché de las peticiones con redirección se verá reducido drásticamente.
