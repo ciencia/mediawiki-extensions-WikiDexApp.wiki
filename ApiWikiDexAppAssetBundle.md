@@ -25,7 +25,7 @@ El retorno es un elemento `wikidexappassetbundle` que tiene esta estructura:
 | mediawikiversion | string     | Versión de MediaWiki (por si conviene realizar alguna comprobación de compatibilidad) |
 | resources        | resource[] | Lista de recursos                                                                     |
 
-El elemento `resource` tiene esta estructura:
+El tipo `resource` tiene esta estructura:
 
 | Elemento      | Tipo    | Comentarios                           |
 |---------------|---------|---------------------------------------|
@@ -34,7 +34,7 @@ El elemento `resource` tiene esta estructura:
 | contentmodel  | string  | Modelo de contenido (css, javascript) |
 | content       | content | Contenido del recurso                 |
 
-El elemento `content` contiene el contenido del recurso. En json con formatversion=2 será directamente el contenido. Si no, estará en un elemento `*` anidado.
+El tipo `content` contiene el contenido del recurso. En json con formatversion=2 será directamente el contenido. Si no, estará en un elemento `*` anidado.
 
 ### Ejemplo de salida
 
